@@ -1,8 +1,10 @@
 # Mono Pipeline Project
 
-<!-- 创建日期：2026-11-06（Asia/Shanghai）；创建人：Codex；更新日期：2026-11-09；功能：内部交付Mono PC测试工作流及离线依赖；参数：目标Unity项目、已有Mono Development PC包、实际授权及用例。 -->
+<!-- 创建日期：2026-11-06（Asia/Shanghai）；创建人：Codex；更新日期：2026-12-30；功能：内部交付Mono PC测试工作流及离线依赖；参数：目标Unity项目、已有Mono Development PC包、实际授权及用例。 -->
 
-用于公司内部选择性部署，目录组织参考FunctionTest_2_5_1；不是完整Unity游戏工程，也不包含已构建Player。原公共技能作者归属保持不变，本次整理、30秒启动预算及固定登录精简由Codex完成。没有配置Git远端或上传。
+已有 Mono Pipeline 测试包？在 CyouCode 中调用 `$mono-pipeline-functiontest`，提供游戏 `.exe` 路径、用例和操作许可即可。无需安装 Unity CLI 或手动运行 `.bat`。见[三步跑一次测试：战令单例与上阵附件示例](Doc/AI开发文档/MonoPipeline接入与操作说明.md)。
+
+用于公司内部选择性部署，目录组织参考FunctionTest_2_5_1；不是完整Unity游戏工程，也不包含已构建Player。原公共技能作者归属保持不变，本次整理、30秒启动预算及固定登录精简由Codex完成。
 
 ## 目录
 
@@ -19,8 +21,6 @@
 10个技能名：`mono-pipeline-functiontest`、`functiontest-workflow`、`testcase-gen`、`testcase-mcp-complete`、`ui-quick-reference`、`ui-image-diff`、`functiontest-report-json`、`check-cyoucode-spend`、`functiontest-json-upload`、`unity-functiontest`。
 
 ## 选择性部署
-
-按步骤接入技能、准备 Player、执行与收尾的说明见[Mono Pipeline 接入与操作说明](Doc/AI开发文档/MonoPipeline接入与操作说明.md)。
 
 1. 已有可用Mono测试包：复制Mono技能即可直接使用；需完整父流程时按原契约补齐公共技能。明确以`mono-pipeline-functiontest`承接PC执行，不因父文本提到编辑器而调用Unity MCP。父Workflow原文未修改，也没有把它伪装成自动识别Mono的新版入口；协作细则见[workflow-contract.md](.agents/skills/mono-pipeline-functiontest/references/workflow-contract.md)。
 2. 新项目需要首次接入：先对比公共`Assets`源码、GUID及各依赖；优先按Mono技能的`unity-preview`与批准后的`unity-apply`做文件级接入，或人工备份后选择性复制相同文件。不要同时重复接入，不覆盖目标`Packages/manifest.json`、锁文件、业务源码或既有配置。源码复制成功不代表已经完成Unity编译、原资源管线构建或Player验收。
